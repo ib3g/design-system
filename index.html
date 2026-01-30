@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design System Studio | CAPX</title>
+    <meta name="description"
+        content="Générateur de Design System interactif pour le projet CAPX. Personnalisez, visualisez et exportez votre charte graphique.">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Flatpickr CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar: Configuration -->
+        <aside class="sidebar">
+            <div class="flex items-center gap-2 mb-6">
+                <div
+                    style="width: 32px; height: 32px; background: var(--color-accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white;">
+                    <i data-lucide="palette"></i>
+                </div>
+                <h2 style="margin:0">Design System CAPX</h2>
+            </div>
+
+            <div class="config-section">
+                <h3>Palettes Prédéfinies</h3>
+                <div class="preset-grid" id="preset-container">
+                    <!-- Presets will be injected by JS -->
+                </div>
+            </div>
+            <div class="config-section">
+                <h3>Typographie & Texte</h3>
+                <div class="color-picker-group">
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label
+                            style="display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem; color: var(--color-text-secondary);">Police
+                            d'écriture</label>
+                        <select id="font-selector" class="input-control"
+                            style="width: 100%; padding: 0.625rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-bg); cursor: pointer; font-family: inherit;">
+                            <option value="Poppins" selected>Poppins (Moderne)</option>
+                            <option value="Inter">Inter (SaaS)</option>
+                            <option value="Plus Jakarta Sans">Plus Jakarta Sans (Élégant)</option>
+                            <option value="Outfit">Outfit (Minimaliste)</option>
+                        </select>
+                    </div>
+                    <div class="color-input-wrapper">
+                        <input type="color" id="text-main-picker" value="#1C2430">
+                        <label for="text-main-picker">Texte Principal</label>
+                        <span class="hex-text" id="text-main-hex">#1C2430</span>
+                    </div>
+                    <div class="color-input-wrapper">
+                        <input type="color" id="text-sec-picker" value="#6B7280">
+                        <label for="text-sec-picker">Texte Secondaire</label>
+                        <span class="hex-text" id="text-sec-hex">#6B7280</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="config-section">
+                <h3>Couleurs Principales</h3>
+                <div class="color-picker-group">
+                    <div class="color-input-wrapper">
+                        <input type="color" id="primary-picker" value="#0F1F33">
+                        <label for="primary-picker">Bleu Nuit (Principal)</label>
+                        <span class="hex-text" id="primary-hex">#0F1F33</span>
+                    </div>
+                    <div class="color-input-wrapper">
+                        <input type="color" id="secondary-picker" value="#234B7D">
+                        <label for="secondary-picker">Bleu (Secondaire)</label>
+                        <span class="hex-text" id="secondary-hex">#234B7D</span>
+                    </div>
+                    <div class="color-input-wrapper">
+                        <input type="color" id="accent-picker" value="#A88C4A">
+                        <label for="accent-picker">Doré (Accent)</label>
+                        <span class="hex-text" id="accent-hex">#A88C4A</span>
+                    </div>
+                    <div class="color-input-wrapper">
+                        <input type="color" id="bg-picker" value="#F3F5F7">
+                        <label for="bg-picker">Fond de page</label>
+                        <span class="hex-text" id="bg-hex">#F3F5F7</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="config-section" style="margin-top: 2rem;">
+                <button class="btn btn-primary w-full" style="justify-content: center; margin-bottom: 0.75rem;"
+                    onclick="exportCSS()">
+                    <i data-lucide="download"></i> Exporter CSS
+                </button>
+                <button class="btn btn-outline w-full" style="justify-content: center;" onclick="exportJSON()">
+                    <i data-lucide="code"></i> Exporter JSON
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content: Showcase -->
+        <main class="main-content">
+            <header class="content-header">
+                <nav class="breadcrumbs">
+                    <span class="breadcrumb-item">Projets</span>
+                    <span class="breadcrumb-item">CAPX Platform</span>
+                    <span class="breadcrumb-item active">Design System</span>
+                </nav>
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1>Design System interactif</h1>
+                        <p>Visualisation en temps réel de votre Design System CAPX.</p>
+                    </div>
+
+                </div>
+            </header>
+
+            <!-- Typography & Headers -->
+            <section class="section">
+                <h2 class="section-title"><i data-lucide="type"></i> Typographie</h2>
+                <div class="card">
+                    <div class="typo-sample">
+                        <div class="typo-tag">H1 - Titre principal (Inter Bold)</div>
+                        <h1 style="color: var(--color-primary); margin:0;">Le futur de la gestion de projet</h1>
+                    </div>
+                    <div class="typo-sample">
+                        <div class="typo-tag">H2 - Sous-titre</div>
+                        <h2 style="color: var(--color-secondary); margin:0;">Optimisez vos flux de travail</h2>
+                    </div>
+                    <div class="typo-sample mt-4">
+                        <div class="typo-tag">Body - Texte courant</div>
+                        <p style="color: var(--color-text-main); max-width: 600px;">
+                            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quas ab rem numquam ipsum est.
+                            Repudiandae, facilis at qui nam incidunt perferendis culpa neque ea odit molestiae itaque
+                            voluptatem a dolores.
+                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Buttons & Interactions -->
+            <section class="section">
+                <h2 class="section-title"><i data-lucide="mouse-pointer-2"></i> Boutons & Actions</h2>
+                <div class="component-grid">
+                    <div class="card">
+                        <div class="form-group">
+                            <label>Boutons de Marque</label>
+                            <div class="btn-group">
+                                <button class="btn btn-primary">Principal</button>
+                                <button class="btn btn-secondary">Secondaire</button>
+                                <button class="btn btn-accent">Doré (Accent)</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Variantes Outline & Ghost</label>
+                            <div class="btn-group">
+                                <button class="btn btn-outline">Outline</button>
+                                <button class="btn btn-ghost">Ghost</button>
+                                <button class="btn btn-outline-accent">Outline Doré</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="form-group">
+                            <label>Boutons Sémantiques (États)</label>
+                            <div class="btn-group">
+                                <button class="btn btn-success" onclick="showToast('Action réussie !', 'success')"><i
+                                        data-lucide="check" style="width:16px;"></i>
+                                    Succès</button>
+                                <button class="btn btn-danger"
+                                    onclick="showToast('Une erreur est survenue !', 'error')"><i data-lucide="x"
+                                        style="width:16px;"></i>
+                                    Danger</button>
+                                <button class="btn btn-warning"
+                                    onclick="showToast('Attention à cette action !', 'warning')"><i
+                                        data-lucide="alert-triangle" style="width:16px;"></i>
+                                    Attention</button>
+                                <button class="btn btn-info"
+                                    onclick="showToast('Nouvelle information disponible.', 'info')"><i
+                                        data-lucide="info" style="width:16px;"></i>
+                                    Info</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Tailles de Boutons</label>
+                            <div class="btn-group items-center">
+                                <button class="btn btn-primary btn-sm">Petit</button>
+                                <button class="btn btn-primary">Normal</button>
+                                <button class="btn btn-primary btn-lg">Grand</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="form-group">
+                            <label>Boutons avec Icônes</label>
+                            <div class="btn-group">
+                                <button class="btn btn-primary"><i data-lucide="plus"></i> Créer</button>
+                                <button class="btn btn-accent"><i data-lucide="star"></i> Favoris</button>
+                                <button class="btn btn-outline"><i data-lucide="settings"></i> Config</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Boutons Désactivés</label>
+                            <div class="btn-group">
+                                <button class="btn btn-primary" disabled>Désactivé</button>
+                                <button class="btn btn-outline" disabled>Désactivé</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Semantic Badges & Alerts -->
+            <section class="section">
+                <h2 class="section-title"><i data-lucide="tag"></i> Badges & Alertes Sémantiques</h2>
+                <div class="component-grid">
+                    <div class="card">
+                        <div class="form-group">
+                            <label>Badges de Marque</label>
+                            <div class="flex gap-2 flex-wrap">
+                                <span class="badge badge-primary">Principal</span>
+                                <span class="badge badge-secondary">Secondaire</span>
+                                <span class="badge badge-accent">Doré</span>
+                                <span class="badge badge-tertiary">Vert d'eau</span>
+                                <span class="badge badge-neutral">Taupe</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Badges Sémantiques</label>
+                            <div class="flex gap-2 flex-wrap">
+                                <span class="badge badge-success">Succès</span>
+                                <span class="badge badge-danger">Erreur</span>
+                                <span class="badge badge-warning">Attention</span>
+                                <span class="badge badge-info">Info</span>
+                                <span class="badge badge-soft">Neutre</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="alert alert-success">
+                            <i data-lucide="check-circle" style="width: 20px;"></i>
+                            <span><strong>Succès !</strong> Opération effectuée avec succès.</span>
+                        </div>
+                        <div class="alert alert-danger">
+                            <i data-lucide="x-circle" style="width: 20px;"></i>
+                            <span><strong>Erreur !</strong> Une erreur s'est produite.</span>
+                        </div>
+                        <div class="alert alert-warning">
+                            <i data-lucide="alert-triangle" style="width: 20px;"></i>
+                            <span><strong>Attention !</strong> Action requise.</span>
+                        </div>
+                        <div class="alert alert-info">
+                            <i data-lucide="info" style="width: 20px;"></i>
+                            <span><strong>Info :</strong> Mise à jour disponible.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Form Elements -->
+            <section class="section">
+                <h2 class="section-title"><i data-lucide="list-todo"></i> Éléments de Formulaire</h2>
+                <div class="component-grid">
+                    <div class="card">
+                        <div class="form-group">
+                            <label>Saisie de texte</label>
+                            <input type="text" class="input-control" placeholder="Entrez votre nom...">
+                        </div>
+                        <div class="form-group">
+                            <label>E-mail</label>
+                            <input type="email" class="input-control" value="contact@capx.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Date de l'événement (Modern Picker)</label>
+                            <input type="text" id="datepicker" class="input-control"
+                                placeholder="Sélectionner une date">
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="form-group">
+                            <label>Sélecteur Moderne (Style Select2)</label>
+                            <div class="custom-select" id="demo-select">
+                                <div class="select-display">
+                                    <span id="select-label">Choisir une option...</span>
+                                    <i data-lucide="chevron-down" style="width: 16px;"></i>
+                                </div>
+                                <div class="select-dropdown" id="select-dropdown">
+                                    <div class="select-option" data-value="1">Option 1: Digital Strategy</div>
+                                    <div class="select-option" data-value="2">Option 2: Asset Management</div>
+                                    <div class="select-option" data-value="3">Option 3: Risk Evaluation</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Curseur de valeur (Slider)</label>
+                            <input type="range" min="0" max="100" value="75">
+                        </div>
+                        <div class="flex items-center justify-between" style="padding-top: 0.5rem;">
+                            <span style="font-size: 0.875rem; font-weight: 500;">Notifications Email</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="check-radio-group">
+                            <label class="check-item">
+                                <input type="checkbox" checked>
+                                <span>Exporter les données</span>
+                            </label>
+                            <label class="check-item">
+                                <input type="checkbox">
+                                <span>Envoyer une copie</span>
+                            </label>
+                            <div style="height: 1rem;"></div>
+                            <label class="check-item">
+                                <input type="radio" name="plan" checked>
+                                <span>Plan Premium</span>
+                            </label>
+                            <label class="check-item">
+                                <input type="radio" name="plan">
+                                <span>Plan Enterprise</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- KPI & Analytics -->
+            <section class="section">
+                <h2 class="section-title"><i data-lucide="bar-chart-3"></i> Indicateurs KPI</h2>
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Revenu Mensuel</div>
+                        <div class="kpi-value">45,280€</div>
+                        <div class="kpi-trend trend-up">
+                            <i data-lucide="trending-up" style="width: 14px;"></i> +12.5%
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Projets Actifs</div>
+                        <div class="kpi-value">24</div>
+                        <div class="kpi-trend trend-info">
+                            <i data-lucide="info" style="width: 14px;"></i> Stable
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Risque Global</div>
+                        <div class="kpi-value">Moyen</div>
+                        <div class="kpi-trend trend-warn">
+                            <i data-lucide="alert-triangle" style="width: 14px;"></i> Attention
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Temps de Réponse</div>
+                        <div class="kpi-value">1.2s</div>
+                        <div class="kpi-trend trend-down">
+                            <i data-lucide="trending-down" style="width: 14px;"></i> -2.4%
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Navigation & Modals -->
+            <section class="section">
+                <h2 class="section-title"><i data-lucide="layers"></i> États & Navigation</h2>
+                <div class="component-grid">
+                    <div class="card">
+                        <div class="form-group">
+                            <label>Fenêtres de dialogue</label>
+                            <div class="flex flex-col gap-2">
+                                <button class="btn btn-outline w-full" onclick="openModal('modal-info')">
+                                    <i data-lucide="info"></i> Info Palette
+                                </button>
+                                <button class="btn btn-primary w-full" onclick="openModal('modal-confirm')">
+                                    <i data-lucide="check-circle"></i> Confirmation
+                                </button>
+                                <button class="btn btn-danger w-full"
+                                    style="background: #e11d48; color: white; border: none;"
+                                    onclick="openModal('modal-delete')">
+                                    <i data-lucide="trash-2"></i> Suppression
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="form-group">
+                            <label>Panneau Latéral (Drawer)</label>
+                            <p style="font-size: 0.875rem; color: var(--color-text-secondary); margin-bottom: 1rem;">
+                                Différentes largeurs pour s'adapter au contenu des formulaires.
+                            </p>
+                            <div class="flex flex-col gap-2">
+                                <button class="btn btn-accent w-full" onclick="toggleDrawer('drawer-settings', true)">
+                                    <i data-lucide="settings"></i> Drawer Standard
+                                </button>
+                                <button class="btn btn-outline w-full" onclick="toggleDrawer('drawer-form', true)">
+                                    <i data-lucide="layout"></i> Drawer Large + Form
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- More elements -->
+            <section class="section">
+                <h2 class="section-title"><i data-lucide="activity"></i> État de Progression & Divers</h2>
+                <div class="component-grid">
+                    <div class="card">
+                        <div class="form-group">
+                            <label>Progression du projet (Accent)</label>
+                            <div class="progress-container">
+                                <div class="progress-fill" style="width: 65%;"></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Badges & Tags</label>
+                            <div class="flex gap-2">
+                                <span class="badge badge-primary">Tech</span>
+                                <span class="badge badge-accent">Gold</span>
+                                <span class="badge badge-soft">Draft</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="alert alert-success">
+                            <i data-lucide="check-circle" style="width: 20px;"></i>
+                            <span>Votre configuration a été enregistrée avec succès.</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Plage de dates (Range Picker)</label>
+                            <input type="text" class="input-control modern-date" placeholder="Sélectionner une plage">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Advanced Date/Time Pickers -->
+            <section class="section">
+                <h2 class="section-title"><i data-lucide="calendar"></i> Sélecteurs de Date & Heure</h2>
+                <div class="component-grid">
+                    <div class="card">
+                        <div class="form-group">
+                            <label>Sélecteur d'heure</label>
+                            <input type="text" id="timepicker" class="input-control" placeholder="Choisir l'heure">
+                        </div>
+                        <div class="form-group">
+                            <label>Date et Heure combinées</label>
+                            <input type="text" id="datetimepicker" class="input-control" placeholder="Date et heure">
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="form-group">
+                            <label>Calendrier en ligne</label>
+                            <div id="inline-calendar"></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="form-group">
+                            <label>Sélection de mois</label>
+                            <input type="text" id="monthpicker" class="input-control"
+                                placeholder="Sélectionner un mois">
+                        </div>
+                        <div class="form-group">
+                            <label>Dates multiples</label>
+                            <input type="text" id="multipicker" class="input-control"
+                                placeholder="Sélectionner plusieurs dates">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- More Form Elements -->
+            <section class="section">
+                <h2 class="section-title"><i data-lucide="edit-3"></i> Formulaires Avancés</h2>
+                <div class="component-grid">
+                    <div class="card">
+                        <div class="form-group">
+                            <label>Zone de texte (Textarea)</label>
+                            <textarea class="input-control textarea" rows="4"
+                                placeholder="Décrivez votre projet en détail..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Champ avec icône</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="search" class="input-icon"></i>
+                                <input type="text" class="input-control input-icon-left" placeholder="Rechercher...">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="form-group">
+                            <label>Compteur numérique (Stepper)</label>
+                            <div class="number-stepper">
+                                <button class="stepper-btn" onclick="updateStepper(-1)">
+                                    <i data-lucide="minus" style="width: 16px;"></i>
+                                </button>
+                                <input type="number" id="stepper-value" class="stepper-input" value="5" min="0"
+                                    max="100">
+                                <button class="stepper-btn" onclick="updateStepper(1)">
+                                    <i data-lucide="plus" style="width: 16px;"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Input désactivé</label>
+                            <input type="text" class="input-control" value="Lecture seule" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label>Input avec erreur</label>
+                            <input type="text" class="input-control input-error" value="Valeur invalide">
+                            <span class="input-hint input-hint-error">Ce champ contient une erreur</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="form-group">
+                            <label>Upload de fichier</label>
+                            <div class="file-upload">
+                                <i data-lucide="upload-cloud"
+                                    style="width: 32px; color: var(--color-text-secondary);"></i>
+                                <p style="margin: 0.5rem 0; font-weight: 500;">Glissez vos fichiers ici</p>
+                                <span style="font-size: 0.75rem; color: var(--color-text-secondary);">ou cliquez pour
+                                    parcourir</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pagination & Navigation -->
+            <section class="section">
+                <h2 class="section-title"><i data-lucide="navigation"></i> Pagination & Avatars</h2>
+                <div class="component-grid">
+                    <div class="card">
+                        <div class="form-group">
+                            <label>Pagination</label>
+                            <div class="pagination">
+                                <button class="page-btn"><i data-lucide="chevron-left"
+                                        style="width: 14px;"></i></button>
+                                <button class="page-btn">1</button>
+                                <button class="page-btn active">2</button>
+                                <button class="page-btn">3</button>
+                                <button class="page-btn">...</button>
+                                <button class="page-btn">10</button>
+                                <button class="page-btn"><i data-lucide="chevron-right"
+                                        style="width: 14px;"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="form-group">
+                            <label>Groupe d'avatars</label>
+                            <div class="avatar-group">
+                                <div class="avatar" style="background: var(--color-primary);">JD</div>
+                                <div class="avatar" style="background: var(--color-secondary);">ML</div>
+                                <div class="avatar" style="background: var(--color-accent);">AB</div>
+                                <div class="avatar avatar-more">+5</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Skeleton Loaders</label>
+                            <div class="skeleton-group">
+                                <div class="skeleton skeleton-circle"></div>
+                                <div class="skeleton-text">
+                                    <div class="skeleton skeleton-line"></div>
+                                    <div class="skeleton skeleton-line short"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals Container -->
+    <!-- Info Modal -->
+    <div class="modal-overlay" id="modal-info" onclick="closeModal('modal-info')">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center gap-2">
+                    <div style="color: var(--color-secondary);"><i data-lucide="info"></i></div>
+                    <h3 style="margin:0; font-size: 1.25rem; color: var(--color-primary);">Information</h3>
+                </div>
+                <button class="btn btn-ghost" style="padding: 4px;" onclick="closeModal('modal-info')">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <p style="color: var(--color-text-secondary); margin-bottom: 2rem;">
+                Le système de design utilise actuellement une palette harmonisée basée sur vos sélections. Chaque
+                couleur est calculée pour garantir un contraste optimal.
+            </p>
+            <div class="flex justify-end gap-2">
+                <button class="btn btn-primary" onclick="closeModal('modal-info')">Compris</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="modal-confirm" onclick="closeModal('modal-confirm')">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center gap-2">
+                    <div style="color: var(--color-kpi-success);"><i data-lucide="check-circle"></i></div>
+                    <h3 style="margin:0; font-size: 1.25rem; color: var(--color-primary);">Succès !</h3>
+                </div>
+                <button class="btn btn-ghost" style="padding: 4px;" onclick="closeModal('modal-confirm')">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <p style="color: var(--color-text-secondary); margin-bottom: 2rem;">
+                Votre nouveau design system a été exporté avec succès. Vous pouvez maintenant l'intégrer dans vos
+                projets React ou Web classiques.
+            </p>
+            <div class="flex justify-end gap-2">
+                <button class="btn btn-outline" onclick="closeModal('modal-confirm')">Fermer</button>
+                <button class="btn btn-primary" onclick="closeModal('modal-confirm')">Voir l'export</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Modal -->
+    <div class="modal-overlay" id="modal-delete" onclick="closeModal('modal-delete')">
+        <div class="modal modal-danger" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center gap-2">
+                    <div style="color: #e11d48;"><i data-lucide="alert-octagon"></i></div>
+                    <h3 style="margin:0; font-size: 1.25rem; color: #e11d48;">Suppression Définitive</h3>
+                </div>
+                <button class="btn btn-ghost" style="padding: 4px;" onclick="closeModal('modal-delete')">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <p style="color: var(--color-text-secondary); margin-bottom: 2rem;">
+                Êtes-vous certain de vouloir supprimer cette configuration ? Cette action supprimera tous les presets
+                personnalisés.
+            </p>
+            <div class="flex justify-end gap-2">
+                <button class="btn btn-outline" onclick="closeModal('modal-delete')">Annuler</button>
+                <button class="btn btn-danger" style="background: #e11d48; color: white; border: none;"
+                    onclick="closeModal('modal-delete')">Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drawer Standard -->
+    <div class="drawer-overlay" id="drawer-settings" onclick="toggleDrawer('drawer-settings', false)">
+        <div class="drawer" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center p-6 border-b border-gray-200">
+                <h3 style="margin:0; font-size: 1.25rem; color: var(--color-primary);">Paramètres Rapides</h3>
+                <button class="btn btn-ghost" style="padding: 4px;" onclick="toggleDrawer('drawer-settings', false)">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="form-group">
+                    <label>Mode de rendu</label>
+                    <div class="flex gap-2">
+                        <button class="btn btn-outline btn-sm">Statique</button>
+                        <button class="btn btn-primary btn-sm">Dynamique</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Grille de prévisualisation</label>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <hr style="border: none; border-top: 1px solid var(--color-border); margin: 2rem 0;">
+                <p style="font-size: 0.875rem; color: var(--color-text-secondary);">
+                    Ces réglages affectent uniquement l'affichage local du studio design.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drawer Large with Form -->
+    <div class="drawer-overlay" id="drawer-form" onclick="toggleDrawer('drawer-form', false)">
+        <div class="drawer drawer-lg" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center p-6 border-b border-gray-200">
+                <h3 style="margin:0; font-size: 1.25rem; color: var(--color-primary);">Nouveau Projet</h3>
+                <button class="btn btn-ghost" style="padding: 4px;" onclick="toggleDrawer('drawer-form', false)">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto" style="flex: 1;">
+                <form onsubmit="event.preventDefault(); toggleDrawer('drawer-form', false);">
+                    <div class="form-group">
+                        <label>Nom du projet</label>
+                        <input type="text" class="input-control" placeholder="Ex: Refonte Site Corporate">
+                    </div>
+                    <div class="form-group">
+                        <label>Responsable</label>
+                        <input type="text" class="input-control" value="Jean Dupont">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="form-group">
+                            <label>Date de début</label>
+                            <div style="position: relative;">
+                                <input type="text" class="input-control datepicker-single"
+                                    placeholder="Sélectionner une date">
+                                <i data-lucide="calendar"
+                                    style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 16px; color: var(--color-text-secondary); pointer-events: none;"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Budget (k€)</label>
+                            <input type="number" class="input-control" placeholder="50">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Priorité</label>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="priority" value="low"> Basse
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="priority" value="medium" checked> Moyenne
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="priority" value="high"> Haute
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea class="input-control" rows="4" placeholder="Détails du projet..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Notifications par email</label>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="p-6 border-t border-gray-200 bg-gray-50 flex gap-4 mt-auto">
+                <button class="btn btn-outline flex-1" onclick="toggleDrawer('drawer-form', false)">Annuler</button>
+                <button class="btn btn-primary flex-1" onclick="toggleDrawer('drawer-form', false)">Créer le
+                    Projet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/fr.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
