@@ -180,14 +180,14 @@ const presets = [
         name: "Foundation",
         group: "capx",
         colors: {
-            primary: "#0F1F33",      // Bleu Nuit - Titres principaux
-            secondary: "#667085",    // Gray/500 - Gris moyen
-            accent: "#9D8946",       // Primary/600 - Doré accent (CTA, boutons)
-            tertiary: "#344054",     // Gray/700 - Gris foncé
-            neutral: "#EAECF0",      // Gray/200 - Gris clair
-            bg: "#FFFFFF",           // Base/White
-            textMain: "#0F1F33",     // Bleu Nuit - Titres
-            textSec: "#0F1F33"       // Bleu Nuit - Textes
+            primary: "#101828",      // Gray/900 - Titres principaux (sombre)
+            secondary: "#475467",    // Gray/600 - Textes corps
+            accent: "#B89A5A",       // Primary/500 - Doré CTA (boutons Contacter, Demander)
+            tertiary: "#667085",     // Gray/500 - Labels, texte tertiaire
+            neutral: "#EAECF0",      // Gray/200 - Bordures, séparateurs
+            bg: "#FFFFFF",           // Base/White - Fond principal
+            textMain: "#101828",     // Gray/900 - Titres
+            textSec: "#475467"       // Gray/600 - Texte secondaire
         }
     }
 ];
